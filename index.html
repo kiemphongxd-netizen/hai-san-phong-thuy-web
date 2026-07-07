@@ -299,6 +299,26 @@
     transition:opacity .2s ease,transform .2s ease;max-width:88vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   @media(min-width:901px){.toast{bottom:36px}}
+
+  /* ===== mobile hamburger menu ===== */
+  .menu-btn{display:none;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;background:transparent;border:none;cursor:pointer;padding:0;flex:none}
+  .menu-btn span{display:block;width:24px;height:2.5px;background:var(--blue-deep);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+  .menu-btn.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .menu-btn.open span:nth-child(2){opacity:0}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:#faecb4;border-bottom:1px solid rgba(16,42,56,.14);box-shadow:0 12px 24px -12px rgba(16,42,56,.45);flex-direction:column;padding:6px 0;z-index:39}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{padding:14px 22px;font-family:var(--ui);font-weight:700;font-size:15.5px;color:var(--blue-deep);border-bottom:1px solid rgba(16,42,56,.07)}
+  .mobile-menu a.mm-cta{margin:9px 16px 5px;background:var(--red);color:#fff;text-align:center;border-radius:6px;border-bottom:none;text-transform:uppercase;letter-spacing:.03em}
+  @media(max-width:900px){.menu-btn{display:flex}.btn-red{display:none}}
+  @media(min-width:901px){.mobile-menu{display:none!important}}
+
+  /* ===== red "Mua ngay" button on every product ===== */
+  .buy{display:block;margin-top:12px;background:var(--red);color:#fff;text-align:center;font-family:var(--ui);font-weight:800;font-size:14.5px;padding:12px 10px;border-radius:5px;text-transform:uppercase;letter-spacing:.02em;transition:background .16s ease}
+  .buy:hover{background:var(--red-deep)}
+
+  /* ===== catch tiles: 2 per row on phones ===== */
+  @media(max-width:600px){.catch-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 
 <div class="topbar">
@@ -325,6 +345,15 @@
       <a href="#lien-he">Liên hệ</a>
     </nav>
     <a class="btn btn-red" href="#lien-he">Đặt hàng ngay</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#bang-gia">Bảng giá</a>
+    <a href="#cam-ket">Cam kết</a>
+    <a href="#quy-trinh">Quy trình</a>
+    <a href="#danh-gia">Đánh giá</a>
+    <a href="#lien-he">Liên hệ</a>
+    <a href="#lien-he" class="mm-cta">Đặt hàng ngay</a>
   </div>
 </header>
 
@@ -385,6 +414,7 @@
           <h3>Tôm sú biển</h3>
           <p class="desc">Con to 20–25 con/kg, vỏ bóng, thịt ngọt săn chắc.</p>
           <div class="foot"><span class="price">280.000<small>đ/kg</small></span><span class="add">+ Thêm</span></div>
+          <a class="buy" href="tel:0393008586">Mua ngay</a>
         </div>
       </article>
       <article class="card">
@@ -393,6 +423,7 @@
           <h3>Cua biển</h3>
           <p class="desc">Cua thịt/gạch chắc nịch, càng to, hấp bia lên màu gạch đỏ au.</p>
           <div class="foot"><span class="price">380.000<small>đ/kg</small></span><span class="add">+ Thêm</span></div>
+          <a class="buy" href="tel:0393008586">Mua ngay</a>
         </div>
       </article>
       <article class="card">
@@ -401,6 +432,7 @@
           <h3>Cá ngừ đại dương</h3>
           <p class="desc">Thịt đỏ chắc, tươi rói — làm sashimi, áp chảo hay kho thơm.</p>
           <div class="foot"><span class="price">130.000<small>đ/kg</small></span><span class="add">+ Thêm</span></div>
+          <a class="buy" href="tel:0393008586">Mua ngay</a>
         </div>
       </article>
       <article class="card">
@@ -409,6 +441,7 @@
           <h3>Mực tươi</h3>
           <p class="desc">Mực ống/lá trong veo, dày mình, nướng hoặc hấp gừng đều ngọt.</p>
           <div class="foot"><span class="price">220.000<small>đ/kg</small></span><span class="add">+ Thêm</span></div>
+          <a class="buy" href="tel:0393008586">Mua ngay</a>
         </div>
       </article>
       <article class="card">
@@ -417,6 +450,7 @@
           <h3>Tôm bạc</h3>
           <p class="desc">Tôm bạc biển vỏ mỏng thịt ngọt, rang me hay nấu canh đều tuyệt.</p>
           <div class="foot"><span class="price">160.000<small>đ/kg</small></span><span class="add">+ Thêm</span></div>
+          <a class="buy" href="tel:0393008586">Mua ngay</a>
         </div>
       </article>
       <article class="card">
@@ -425,6 +459,7 @@
           <h3>Cá bớp</h3>
           <p class="desc">Thịt dày ít xương, béo mềm — lẩu hoặc kho tộ đưa cơm.</p>
           <div class="foot"><span class="price">180.000<small>đ/kg</small></span><span class="add">+ Thêm</span></div>
+          <a class="buy" href="tel:0393008586">Mua ngay</a>
         </div>
       </article>
       <article class="card">
@@ -433,6 +468,7 @@
           <h3>Cá giò</h3>
           <p class="desc">Cá giò cắt khúc dày, thịt trắng dai giàu đạm, nướng muối ớt bén.</p>
           <div class="foot"><span class="price">190.000<small>đ/kg</small></span><span class="add">+ Thêm</span></div>
+          <a class="buy" href="tel:0393008586">Mua ngay</a>
         </div>
       </article>
       <article class="card">
@@ -441,6 +477,7 @@
           <h3>Cá ngừ phi lê</h3>
           <p class="desc">Phi lê lọc sạch xương, hút chân không, tiện áp chảo hay sốt cà.</p>
           <div class="foot"><span class="price">170.000<small>đ/kg</small></span><span class="add">+ Thêm</span></div>
+          <a class="buy" href="tel:0393008586">Mua ngay</a>
         </div>
       </article>
       <article class="card">
@@ -449,6 +486,7 @@
           <h3>Cá dìa</h3>
           <p class="desc">Cá dìa biển thịt béo thơm, nướng giấy bạc hay nấu ngót chua ngon.</p>
           <div class="foot"><span class="price">200.000<small>đ/kg</small></span><span class="add">+ Thêm</span></div>
+          <a class="buy" href="tel:0393008586">Mua ngay</a>
         </div>
       </article>
       <article class="card">
@@ -457,6 +495,7 @@
           <h3>Cá nục</h3>
           <p class="desc">Cá nục tươi xanh, kho tiêu hay chiên giòn — món dân dã đưa cơm.</p>
           <div class="foot"><span class="price">55.000<small>đ/kg</small></span><span class="add">+ Thêm</span></div>
+          <a class="buy" href="tel:0393008586">Mua ngay</a>
         </div>
       </article>
       <article class="card">
@@ -465,6 +504,7 @@
           <h3>Hàu sữa</h3>
           <p class="desc">Hàu tươi béo tràn, nướng mỡ hành hoặc phô mai cực bắt.</p>
           <div class="foot"><span class="price">45.000<small>đ/kg</small></span><span class="add">+ Thêm</span></div>
+          <a class="buy" href="tel:0393008586">Mua ngay</a>
         </div>
       </article>
     </div>
@@ -635,5 +675,11 @@
   document.getElementById('cartBtn').addEventListener('click',function(){
     showToast(count>0 ? ('Giỏ có ' + count + ' món — gọi 0393.008.586 để chốt đơn') : 'Giỏ hàng đang trống — chọn hải sản tươi nhé!');
   });
+
+  var menuBtn=document.getElementById('menuBtn'), mobileMenu=document.getElementById('mobileMenu');
+  if(menuBtn){
+    menuBtn.addEventListener('click',function(){ var op=mobileMenu.classList.toggle('open'); menuBtn.classList.toggle('open',op); menuBtn.setAttribute('aria-expanded',op?'true':'false'); });
+    mobileMenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ mobileMenu.classList.remove('open'); menuBtn.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }); });
+  }
 })();
 </script>
