@@ -1,0 +1,9 @@
+# Vercel
+.vercel
+
+# macOS
+.DS_Store
+
+# Node (nếu sau này thêm build tool)
+node_modules
+npm-debug.log*
