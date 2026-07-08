@@ -770,6 +770,7 @@
 (function(){
   var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HOTLINE = '0393008586';
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbxrFlOV6tIxexCVJsOO-z1UBmQVe52u11ygS6ZUPNP9prEi13C9QPmDW5qIVkhWNJOJlA/exec';
   function money(n){ return (n||0).toLocaleString('vi-VN') + 'đ'; }
 
   var toTop = document.getElementById('toTop');
@@ -886,6 +887,17 @@
       '\nĐỊA CHỈ: '+f.diachi.value+', '+f.phuong.value+', '+f.huyen.value+', '+f.tinh.value+
       '\nThanh toán: '+(f.pay.value==='COD'?'COD khi nhận hàng':'Chuyển khoản ngân hàng');
     var txt=orderText(info);
+    try {
+      var _items=[]; for(var _k in cart){ _items.push(_k+' x'+cart[_k].qty+' ('+money(cart[_k].qty*cart[_k].price)+')'); }
+      var _note=(document.getElementById('cartNote')||{}).value; _note=_note?_note.trim():'';
+      fetch(SHEET_URL, {method:'POST', mode:'no-cors', body: JSON.stringify({
+        ten: f.ten.value, sdt: f.sdt.value, email: f.email.value,
+        diachi: f.diachi.value+', '+f.phuong.value+', '+f.huyen.value+', '+f.tinh.value,
+        thanhtoan: (f.pay.value==='COD'?'COD khi nhận hàng':'Chuyển khoản ngân hàng'),
+        donhang: _items.join(' | ')+(_note?(' | Ghi chú: '+_note):''),
+        tong: money(totalMoney())
+      })}).catch(function(){});
+    } catch(_e){}
     document.getElementById('coForm').style.display='none';
     document.getElementById('coSummary2').textContent=txt;
     document.getElementById('coSuccess').style.display='block';
